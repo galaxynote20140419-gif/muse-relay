@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>チャットへ移動中…</title>
+<style>
+  body { font-family: sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #faf7f2; color: #444; }
+  p { font-size: 15px; }
+</style>
+</head>
+<body>
+<p>チャットへ移動しています…</p>
+<script>
+  var DEFAULT_ID = '47c61cff-6d9d-41dd-b7b2-4e19c22d7499';
+  var t = new URLSearchParams(location.search).get('t') || '';
+  var id = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(t) ? t : DEFAULT_ID;
+  setTimeout(function () { location.href = 'hatch://thread/' + id; }, 600);
+</script>
+</body>
+</html>
